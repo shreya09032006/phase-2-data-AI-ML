@@ -1,0 +1,14 @@
+,id,name,age,country,gender
+0,1,Aarav,20.0,India,Male
+1,2,Diya,21.0,India,Female
+2,3,John,,USA,Male
+3,4,Emma,,UK,Female
+4,5, Liam ,30.0,Canada,male
+5,6,Sofia,,Spain,Female
+6,7,Chen,28.0,China,Male
+7,8,Aisha,22.0,,FEMALE
+8,9,Lucas,27.0,Brazil,Male
+9,10,Mia,,Australia,Female
+10,11,Diya,21.0,India,Female
+11,12,Aarav,20.0,India,Male
+12,13,John,,USA,Male
