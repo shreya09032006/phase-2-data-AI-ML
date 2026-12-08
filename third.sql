@@ -1,88 +1,60 @@
-CREATE DATABASE college;
 
-use college;
+CREATE DATABASE IF NOT EXISTS company_db;
+USE company_db;
 
-create TABLE teacher (
-    id int not null ,
-    name char not null ,
-    subject char ,
-    salary float DEFAULT(0)
+
+CREATE TABLE Employee (
+    EmpID       INT PRIMARY KEY,
+    FirstName   VARCHAR(50) NOT NULL,
+    LastName    VARCHAR(50) NOT NULL,
+    Department  VARCHAR(50) NOT NULL,
+    Salary      DECIMAL(10,2) NOT NULL,
+    HireDate    DATE NOT NULL
 );
 
-alter table teacher
-MODIFY name char(100) not null;
 
-alter table teacher
-MODIFY subject char(100) not null;
-
-INSERT into teacher
-VALUES
-(23 , "ajay" , "math" , 50000),
-(47 , "bharat" , "english" , 60000),
-(18 , "chetan" , "chemistry" , 45000),
-(9 , "divya" , "physics" , 75000);
-
-select * from teacher ;
+INSERT INTO Employee (EmpID, FirstName, LastName, Department, Salary, HireDate) VALUES
+(101, 'Alice',  'Johnson',  'IT',        6500, '2020-03-15'),
+(102, 'Mark',   'Rivera',   'HR',        4800, '2019-07-22'),
+(103, 'Sophia', 'Lee',      'Finance',   7200, '2021-01-10'),
+(104, 'Daniel', 'Kim',      'IT',        5800, '2018-11-05'),
+(105, 'Emma',   'Brown',    'Marketing', 5300, '2022-04-18'),
+(106, 'Liam',   'Patel',    'Finance',   6900, '2020-09-29'),
+(107, 'Olivia', 'Garcia',   'HR',        4600, '2017-06-30'),
+(108, 'Noah',   'Thompson', 'IT',        7500, '2023-02-12'),
+(109, 'Ava',    'Martinez', 'Marketing', 5100, '2019-12-02'),
+(110, 'Ethan',  'Davis',    'Finance',   8000, '2016-05-14');
 
 
-select name from teacher 
-where salary > 50000;
+SELECT * FROM Employee;
+
+select FirstName,LastName, Salary from Employee;
+
+select * from Employee
+where Department ='IT';
+
+select * from Employee
+where salary > 6000;
+
+select * from Employee
+ORDER BY HireDate desc;
+
+SELECT DISTINCT Department from Employee;
+
+SELECT *
+FROM Employee
+WHERE FirstName LIKE 'A%';
 
 
-alter table teacher 
-change salary ctc float default(0);
+SELECT *
+FROM Employee
+where salary BETWEEN 4000 and 7000;
 
-update teacher 
-set ctc = ctc + ctc*(25/100);
+select avg(salary) from Employee;
+#List each department along with the number of employees, but only include departments with more than 3 employee
 
-select ctc from teacher;
+select Department ,count(EmpID)
+from Employee
+group by Department 
+having count(*) >= 3 ;
 
-alter table teacher 
-drop column city;
-
-alter table teacher
-add column city char(100) DEFAULT('gurgoan');
-
-select * from teacher;
-
-alter table teacher 
-drop column  ctc;
-
-
-use college;
-
-create table student(
-    roll_no int not null,
-    name char(100) not null,
-    city char(100),
-    marks float DEFAULT(0),
-    PRIMARY KEY (roll_no)
-);
-
-insert into student
-values 
-(110 , "adam" , "delhi" , 76),
-(108 , "bob" , "mumbai" , 65),
-(124 , "casey" , "pune" , 94),
-(112 , "duke" , "pune" , 80);
-
-select * from student ;
-
-select name from student 
-where marks>=75;
-
-select city from student ;
-
-select city, max(marks)
-from student 
-group by city;
-
-select  avg(marks)
-from student ;
-
-alter table student 
-add column grade char(100) DEFAULT('F');
-
-update student set grade = 'O' where marks>80;
-update student set grade = 'A' where marks between 70 and 80;
-update student set grade = 'B' where marks BETWEEN 60 AND 80;
