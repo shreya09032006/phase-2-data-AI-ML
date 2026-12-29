@@ -12,12 +12,17 @@
 <img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white"/>
 <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white"/>
 <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white"/>
+<img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white"/>
 <img src="https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white"/>
 <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white"/>
 
 <br/><br/>
 
 <img src="https://komarev.com/ghpvc/?username=yourname&label=Visitors&color=a78bfa&style=for-the-badge" alt="visitors"/>
+
+<br/><br/>
+
+[🌸 About](#-about-this-repo) · [🛒 SmartCart](#-featured-project-smartcart) · [🧰 Stack](#-tech-stack) · [📚 Learnings](#-what-i-learned) · [🎯 Goals](#-goals)
 
 </div>
 
@@ -31,11 +36,46 @@
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 
+## 🛒 Featured Project: SmartCart
+
+**Customer segmentation:** exploring how customers earn, spend and shop, then grouping similar customers into **4 clusters**.
+
+### 🔥 Correlation Heatmap
+
+<div align="center">
+<img src="assets/smartcart_heatmap.png" width="80%" alt="Correlation heatmap of customer features"/>
+</div>
+
+| 🔎 Feature pair | Correlation | What it suggests |
+|---|:---:|---|
+| Income ↔ Total spending | **0.79** | Higher earners tend to spend more |
+| Catalog purchases ↔ Total spending | **0.78** | Catalog buyers tend to be bigger spenders |
+| Income ↔ Web visits per month | **-0.65** | Higher earners tend to visit the website less |
+| Total children ↔ Total spending | **-0.50** | Customers with more children tend to spend less |
+
+### 🧩 Customer Clusters in 3D (PCA)
+
+<div align="center">
+<img src="assets/smartcart_clusters.png" width="65%" alt="3D PCA scatter plot showing four customer clusters"/>
+</div>
+
+PCA reduces the features to three components so the four customer groups can be seen in one plot.
+
+~~~mermaid
+flowchart LR
+    A[🧾 Customer data] --> B[🧹 Cleaning and features]
+    B --> C[🔥 Correlation analysis]
+    C --> D[📉 PCA]
+    D --> E([🧩 4 customer clusters])
+~~~
+
+<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
+
 ## 🧰 Tech Stack
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=python,html,css,mysql,git,github,vscode,anaconda&theme=dark" />
+<img src="https://skillicons.dev/icons?i=python,sklearn,html,css,mysql,git,github,vscode,anaconda&theme=dark" />
 
 </div>
 
@@ -52,6 +92,7 @@ flowchart LR
     E --> F[🗄️ SQL]
     F --> G[🌐 HTML]
     G --> H([🚀 Projects])
+    H --> I([🛒 SmartCart])
     style A fill:#a78bfa,stroke:#7c3aed,color:#fff
     style H fill:#f472b6,stroke:#db2777,color:#fff
     style B fill:#3776AB,color:#fff
@@ -60,6 +101,7 @@ flowchart LR
     style E fill:#F37626,color:#fff
     style F fill:#4479A1,color:#fff
     style G fill:#E34F26,color:#fff
+    style I fill:#10b981,color:#fff
 ~~~
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
@@ -76,6 +118,7 @@ flowchart LR
 | 🐼 Pandas | `pandas.ipynb` | DataFrames, filtering, sorting, cleaning |
 | 🧠 Data Thinking | `thinking_data.ipynb` | Loading JSON, handling messy real-world data |
 | 📝 Assignment | `assignment.ipynb` | Applying concepts to practice problems |
+| 🛒 SmartCart | `smartcart.ipynb` | Correlation analysis, PCA, clustering |
 
 **Datasets used:** `students.csv` · `people.csv` · `globalAirQuality.csv` · `data.json` · `students.json`
 
@@ -124,6 +167,10 @@ flowchart LR
 
 ~~~
 prime/
+├── 🖼️ assets/
+│   ├── smartcart_heatmap.png
+│   └── smartcart_clusters.png
+├── 📓 smartcart.ipynb
 ├── 📓 numpy.ipynb
 ├── 📓 pandas.ipynb
 ├── 📓 thinking_data.ipynb
@@ -146,8 +193,8 @@ prime/
 - [x] Work with JSON and CSV data
 - [x] Write first SQL queries
 - [ ] Build a full HTML/CSS portfolio page
-- [ ] Create a data analysis mini-project
-- [ ] Explore data visualization (Matplotlib and Seaborn)
+- [x] Create a data analysis mini-project
+- [x] Explore data visualization (Matplotlib and Seaborn)
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 
