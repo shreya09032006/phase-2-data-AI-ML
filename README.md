@@ -187,7 +187,7 @@ prime/
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 
-## 🎯 Goals
+## 🎯 Goals ( I LOVE LEARNING AND I ENJOY LEARNING)
 
 - [x] Learn NumPy and Pandas basics
 - [x] Work with JSON and CSV data
